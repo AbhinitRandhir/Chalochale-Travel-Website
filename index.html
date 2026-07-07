@@ -6,31 +6,440 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home Page</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .carousel-item img {
+            height: 700px;
+            object-fit: cover;
+        }
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        .service-icon i {
+            font-size: 35px;
+            color: white;
+        }
+        .destination-card {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+        .destination-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        .destination-card img {
+            height: 200px;
+            object-fit: cover;
+        }
+        .package-card {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        .package-card img {
+            height: 180px;
+            object-fit: cover;
+        }
+        .package-card .card-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .section-title {
+            color: white;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .bg-light-custom {
+            background: rgba(255,255,255,0.95);
+        }
+    </style>
 </head>
 
-<body class="bg-info-subtle">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-        crossorigin="anonymous">
-    </script>
+<body>
 
-    <div class="container" style="border-style: dashed;">
-        <div class="row">
-            <div class="col" style="border-style: solid;">
-                Column-1
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+
+        <div class="container-fluid">
+
+            <a class="navbar-brand" href="#">ChaloChale</a>
+
+            <!-- Mobile Toggle Button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navbar Menu -->
+            <div class="collapse navbar-collapse" id="menu">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link " href="about.html">About</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="destination.html">Destination</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="packages.html">Packages</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="booking.html">Booking</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+
+                </ul>
+
+                <a href="signup.html" class="btn btn-warning ms-lg-3 me-2">
+                    Signup
+                </a>
+
+                <a href="login.html" class="btn btn-primary">
+                    Login
+                </a>
+
             </div>
-            <div class="col">
-                Column-2
+
+        </div>
+
+    </nav>
+
+    <!-- Carousel -->
+    <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
+
+        <!-- Indicators -->
+        <div class="carousel-indicators">
+
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active"
+                aria-current="true" aria-label="Slide 1">
+            </button>
+
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2">
+            </button>
+
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3">
+            </button>
+
+        </div>
+
+        <!-- Images -->
+        <div class="carousel-inner">
+
+            <div class="carousel-item active">
+                <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=1200" class="d-block w-100" alt="Slide 1">
+
+                <div class="carousel-caption d-none d-md-block">
+                    <h2>Explore India's Beautiful Destinations</h2>
+                    <p class="lead">Discover the beauty of India with ChaloChale Travel</p>
+                </div>
             </div>
-            <div class="col">
-                Column-3
+
+            <div class="carousel-item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCf-c9np85F2aJZ37LheuIQtQlbk9Pevpa3qOXk3V3kQ&s=10" class="d-block w-100" alt="Slide 2">
+
+                <div class="carousel-caption d-none d-md-block">
+                    <h2>Experience Unforgettable Journeys</h2>
+                    <p class="lead">Create memories that last a lifetime</p>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=1200" class="d-block w-100" alt="Slide 3">
+
+                <div class="carousel-caption d-none d-md-block">
+                    <h2>Book Your Perfect Vacation</h2>
+                    <p class="lead">Affordable packages tailored just for you</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Previous Button -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions"
+            data-bs-slide="prev">
+
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+
+        </button>
+
+        <!-- Next Button -->
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions"
+            data-bs-slide="next">
+
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+
+        </button>
+
+    </div>
+
+
+    <!-- Services Section -->
+    <section class="py-5 mt-3">
+        <div class="container">
+            <h2 class="text-center section-title mb-5">Why Choose ChaloChale Travel?</h2>
+            <div class="row text-center">
+                <div class="col-md-4 mb-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-calendar-check"></i>
+                        </div>
+                        <h5 class="fw-bold">Easy Bookings</h5>
+                        <p>Book your dream vacation in just a few clicks with our hassle-free booking system.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-house-heart"></i>
+                        </div>
+                        <h5 class="fw-bold">Best Hotels</h5>
+                        <p>Enjoy premium stays at handpicked hotels that offer comfort and luxury at competitive prices.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-headset"></i>
+                        </div>
+                        <h5 class="fw-bold">24/7 Support</h5>
+                        <p>Our dedicated customer support team is available round the clock to assist you throughout your journey.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destination cards Section -->
+    <section class="py-5 bg-light-custom mt-3">
+        <div class="container">
+            <h2 class="text-center section-title mb-5">Explore Popular Destinations</h2>
+            <div class="row">
+                <!-- Card-1 -->
+                <div class="col-md-4 mb-4">
+                    <div class="card destination-card">
+                        <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=400"
+                            class="card-img-top" alt="Agra">
+                        <div class="card-body">
+                            <h5 class="card-title">Agra</h5>
+                            <p class="card-text">Witness the magnificent Taj Mahal, one of the Seven Wonders of the World.</p>
+                            <a href="destination.html" class="btn btn-primary w-100">Explore</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card-2 -->
+                <div class="col-md-4 mb-4">
+                    <div class="card destination-card">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXQ3EmmxFPmj3QUtXlHyWGA2P1DnBRMJQuF0PzPd16TQ&s=10"
+                            class="card-img-top" alt="Delhi">
+                        <div class="card-body">
+                            <h5 class="card-title">Delhi</h5>
+                            <p class="card-text">Explore the historic Red Fort and experience India's rich cultural heritage.</p>
+                            <a href="destination.html" class="btn btn-primary w-100">Explore</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card-3 -->
+                <div class="col-md-4 mb-4">
+                    <div class="card destination-card">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAb5a4OHsgbCfRugf0mGova9li5WV2O5dTiHxHyF0zXg&s=10"
+                            class="card-img-top" alt="Patna">
+                        <div class="card-body">
+                            <h5 class="card-title">Patna</h5>
+                            <p class="card-text">Visit the iconic Golghar and discover the ancient history of Bihar.</p>
+                            <a href="destination.html" class="btn btn-primary w-100">Explore</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section class="py-5 mt-3">
+        <div class="container">
+            <h2 class="text-center section-title mb-5">Exclusive Travel Packages</h2>
+            <div class="row">
+                <!-- Card-1 -->
+                <div class="col-md-4 mb-4">
+                    <div class="card package-card">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQ1DdF8fBk0Xc4zvBdtPZ9-SKPSBjXpO7YAZPI43pN9g&s=10w=400" class="card-img-top" alt="Goa">
+                        <div class="card-body">
+                            <h5 class="card-title">Goa Beach Paradise</h5>
+                            <p class="card-text">Experience the vibrant beaches, nightlife, and Portuguese heritage of Goa.</p>
+                            <p class="text-success fw-bold fs-5">₹15,444</p>
+                            <a href="booking.html" class="btn btn-primary w-100">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card-2 -->
+                <div class="col-md-4 mb-4">
+                    <div class="card package-card">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDp-dePKjxBuRzdlFkB1c1-HgFugoMqPQo5Jy4n-kG2w&s=10w=400" class="card-img-top" alt="Delhi">
+                        <div class="card-body">
+                            <h5 class="card-title">Delhi Heritage Tour</h5>
+                            <p class="card-text">Discover Mughal architecture, ancient monuments, and modern Delhi.</p>
+                            <p class="text-success fw-bold fs-5">₹12,444</p>
+                            <a href="booking.html" class="btn btn-primary w-100">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card-3 -->
+                <div class="col-md-4 mb-4">
+                    <div class="card package-card">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAb5a4OHsgbCfRugf0mGova9li5WV2O5dTiHxHyF0zXg&s=10w=400" class="card-img-top" alt="Patna">
+                        <div class="card-body">
+                            <h5 class="card-title">Patna Cultural Experience</h5>
+                            <p class="card-text">Explore the historical landmarks and cultural richness of Bihar's capital.</p>
+                            <p class="text-success fw-bold fs-5">₹10,444</p>
+                            <a href="booking.html" class="btn btn-primary w-100">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booging Modal form -->
+    <div class="modal fade" id="staticBackdrop" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+
+                <div class="modal-header bg-primary text-white">
+                    <h1 class="modal-title fs-5" id="staticBackdropLabel">Book Your Trip</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <form>
+                        <div class="row">
+                            <!-- Full Name -->
+                            <div class="col-md-6 mb-3">
+                                <label for="fullName" class="form-label">Full Name</label>
+                                <input type="text" class="form-control" id="fullName" placeholder="Enter your full name"
+                                    required>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="email" placeholder="Enter your email"
+                                    required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <!-- Select Destination -->
+                            <div class="col-md-6 mb-3">
+                                <label for="destination" class="form-label">Select Destination</label>
+                                <select class="form-select" id="destination" required>
+                                    <option value="" selected disabled>Choose Destination</option>
+                                    <option>Goa Beach Package</option>
+                                    <option>Delhi Red Fort</option>
+                                    <option>Patna Golghar</option>
+                                    <option>Jaipur</option>
+                                    <option>Manali</option>
+                                    <option>Shimla</option>
+                                </select>
+                            </div>
+
+                            <!-- Travel Date -->
+                            <div class="col-md-6 mb-3">
+                                <label for="travelDate" class="form-label">Travel Date</label>
+                                <input type="date" class="form-control" id="travelDate" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <!-- Number of People -->
+                            <div class="col-12 mb-3">
+                                <label for="people" class="form-label">Number of People</label>
+                                <input type="number" class="form-control" id="people"
+                                    placeholder="Enter number of people" min="1" required>
+                            </div>
+
+                            <!-- Message -->
+                            <div class="col-12 mb-3">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea class="form-control" id="message" rows="4"
+                                    placeholder="Enter your message"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <!-- <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button> -->
+                            <button type="submit" class="btn btn-primary w-100">Submit Booking Request</button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
 
-        
+    <!-- Footer section -->
+    <footer class="bg-dark text-white text-center py-3">
+        <p class="mb-0">
+            &copy; 2026 ChaloChale Travel App. Designed with Bootstrap.
+        </p>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 
 </html>
